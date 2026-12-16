@@ -161,7 +161,7 @@
 
   var MODEL_URL = 'lighter.glb';      // put lighter.glb in the same folder as lighters.html
   var MODEL_ROTATION = [0, 0, 0];     // degrees [x, y, z] - change if the model loads lying down or facing the wrong way
-  var ENV_LIGHT = 0.35;               // overall softness of the light: lower = darker, higher = brighter
+  var ENV_LIGHT = 0.15;               // overall softness of the light: lower = darker, higher = brighter
   var MODEL_SIZE = 3.2;               // how big it appears (bigger = closer)
 
   var wrap = document.getElementById('viewer');
@@ -169,8 +169,8 @@
   var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.9;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
   wrap.appendChild(renderer.domElement);
 
   var scene = new THREE.Scene();
@@ -181,11 +181,11 @@
   scene.add(camera);
 
   // Lights are attached to the CAMERA, so they always shine on the side you are looking at
-  camera.add(new THREE.AmbientLight(0xffffff, 0.35));
-  var key = new THREE.DirectionalLight(0xffffff, 1.4);
+  camera.add(new THREE.AmbientLight(0xffffff, 0.1));
+  var key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(1.5, 1.2, 3);
   camera.add(key);
-  var fill = new THREE.DirectionalLight(0xffffff, 0.5);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.2);
   fill.position.set(-2.5, -0.5, 2);
   camera.add(fill);
 
