@@ -152,19 +152,24 @@
   document.getElementById('prev').onclick = function(){ track.scrollBy({left:-track.clientWidth, behavior:'smooth'}); };
 </script>
 
-<!-- 3D clipper -->
+<!-- 3D clipper (loads lighter.glb) -->
 <script type="module">
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-  var BODY_COLOR = 0xff4fa3;   // lighter body colour
-  var STICKER_URL = '';        // e.g. 'images/lighter-sticker.png' (transparent PNG) to put your art on the front
+  var MODEL_URL = 'lighter.glb';      // put lighter.glb in the same folder as lighters.html
+  var MODEL_ROTATION = [0, 0, 0];     // degrees [x, y, z] - change if the model loads lying down or facing the wrong way
+  var MODEL_SIZE = 3.2;               // how big it appears (bigger = closer)
 
   var wrap = document.getElementById('viewer');
+  var hint = wrap.querySelector('.hint');
   var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
   wrap.appendChild(renderer.domElement);
 
   var scene = new THREE.Scene();
@@ -172,41 +177,37 @@
 
   var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
   camera.position.set(0, 0.2, 7);
+  scene.add(camera);
 
-  var lighter = new THREE.Group();
+  // Lights are attached to the CAMERA, so they always shine on the side you are looking at
+  camera.add(new THREE.AmbientLight(0xffffff, 0.9));
+  var key = new THREE.DirectionalLight(0xffffff, 2.6);
+  key.position.set(1.5, 1.2, 3);
+  camera.add(key);
+  var fill = new THREE.DirectionalLight(0xffffff, 1.2);
+  fill.position.set(-2.5, -0.5, 2);
+  camera.add(fill);
 
-  var bodyMat = new THREE.MeshPhysicalMaterial({ color:BODY_COLOR, roughness:0.25, clearcoat:1, clearcoatRoughness:0.1 });
-  var body = new THREE.Mesh(new RoundedBoxGeometry(1.1, 2.3, 0.55, 6, 0.12), bodyMat);
-  lighter.add(body);
+  var pivot = new THREE.Group();
+  scene.add(pivot);
 
-  var metal = new THREE.MeshStandardMaterial({ color:0xd9d9d9, metalness:1, roughness:0.28 });
-  var head = new THREE.Mesh(new RoundedBoxGeometry(1.0, 0.55, 0.5, 4, 0.06), metal);
-  head.position.y = 1.425;
-  lighter.add(head);
-
-  var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 28),
-    new THREE.MeshStandardMaterial({ color:0x333333, metalness:0.9, roughness:0.5 }));
-  wheel.rotation.x = Math.PI/2;
-  wheel.position.set(-0.17, 1.72, 0);
-  lighter.add(wheel);
-
-  var nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 20), metal);
-  nozzle.position.set(0.25, 1.78, 0);
-  lighter.add(nozzle);
-
-  if (STICKER_URL) {
-    new THREE.TextureLoader().load(STICKER_URL, function(tex){
-      tex.colorSpace = THREE.SRGBColorSpace;
-      var s = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.6),
-        new THREE.MeshBasicMaterial({ map:tex, transparent:true }));
-      s.position.set(0, -0.2, 0.278);
-      lighter.add(s);
-    });
-  }
-
-  lighter.position.y = -0.25;
-  lighter.rotation.z = 0.12;
-  scene.add(lighter);
+  new GLTFLoader().load(MODEL_URL, function (gltf) {
+    var model = gltf.scene;
+    model.rotation.set(
+      THREE.MathUtils.degToRad(MODEL_ROTATION[0]),
+      THREE.MathUtils.degToRad(MODEL_ROTATION[1]),
+      THREE.MathUtils.degToRad(MODEL_ROTATION[2])
+    );
+    // auto-fit: scale to MODEL_SIZE and center on the origin
+    var box = new THREE.Box3().setFromObject(model);
+    var size = box.getSize(new THREE.Vector3());
+    model.scale.setScalar(MODEL_SIZE / Math.max(size.x, size.y, size.z));
+    box.setFromObject(model);
+    model.position.sub(box.getCenter(new THREE.Vector3()));
+    pivot.add(model);
+  }, undefined, function () {
+    hint.textContent = 'lighter.glb not found';
+  });
 
   var controls = new OrbitControls(camera, renderer.domElement);
   controls.enableZoom = false;   // keeps page scrolling smooth on phones
@@ -214,10 +215,8 @@
   controls.enableDamping = true;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 3;
-  controls.minPolarAngle = Math.PI * 0.3;
-  controls.maxPolarAngle = Math.PI * 0.7;
   var resume;
-  controls.addEventListener('start', function(){ controls.autoRotate = false; clearTimeout(resume); wrap.querySelector('.hint').style.display='none'; });
+  controls.addEventListener('start', function(){ controls.autoRotate = false; clearTimeout(resume); hint.style.display = 'none'; });
   controls.addEventListener('end', function(){ resume = setTimeout(function(){ controls.autoRotate = true; }, 2500); });
 
   function resize(){ var w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
