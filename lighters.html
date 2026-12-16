@@ -77,7 +77,7 @@
 <div class="wrap">
   <a class="back" href="index.html">← estere artmane</a>
   <h1>Lighters ♡</h1>
-  <p class="sub">new merch. limited pieces.</p>
+  <p class="sub">new merch. handmade. limited.</p>
 
   <!-- 3D MODEL -->
   <div class="win">
@@ -161,6 +161,7 @@
 
   var MODEL_URL = 'lighter.glb';      // put lighter.glb in the same folder as lighters.html
   var MODEL_ROTATION = [0, 0, 0];     // degrees [x, y, z] - change if the model loads lying down or facing the wrong way
+  var ENV_LIGHT = 0.35;               // overall softness of the light: lower = darker, higher = brighter
   var MODEL_SIZE = 3.2;               // how big it appears (bigger = closer)
 
   var wrap = document.getElementById('viewer');
@@ -169,7 +170,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = 0.9;
   wrap.appendChild(renderer.domElement);
 
   var scene = new THREE.Scene();
@@ -180,11 +181,11 @@
   scene.add(camera);
 
   // Lights are attached to the CAMERA, so they always shine on the side you are looking at
-  camera.add(new THREE.AmbientLight(0xffffff, 0.9));
-  var key = new THREE.DirectionalLight(0xffffff, 2.6);
+  camera.add(new THREE.AmbientLight(0xffffff, 0.35));
+  var key = new THREE.DirectionalLight(0xffffff, 1.4);
   key.position.set(1.5, 1.2, 3);
   camera.add(key);
-  var fill = new THREE.DirectionalLight(0xffffff, 1.2);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.5);
   fill.position.set(-2.5, -0.5, 2);
   camera.add(fill);
 
@@ -204,6 +205,7 @@
     model.scale.setScalar(MODEL_SIZE / Math.max(size.x, size.y, size.z));
     box.setFromObject(model);
     model.position.sub(box.getCenter(new THREE.Vector3()));
+    model.traverse(function (o) { if (o.isMesh && o.material) o.material.envMapIntensity = ENV_LIGHT; });
     pivot.add(model);
   }, undefined, function () {
     hint.textContent = 'lighter.glb not found';
