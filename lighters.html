@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lighters — Estere Artmane</title>
-<meta name="description" content="Handmade lighters. 5 EUR. New merch.">
+<meta name="description" content="Custom lighters. Limited amount. 6.50 EUR. New merch.">
 <meta property="og:title" content="New merch — lighters">
-<meta property="og:description" content="Handmade lighters. 5 EUR.">
+<meta property="og:description" content="Custom lighters. Limited amount. 6.50 EUR.">
 <meta property="og:image" content="https://artmane.github.io/images/lighter-1.jpg">
 <link rel="icon" type="image/png" href="images/bazuka.png">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
   .carousel { position:relative; }
   .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .track::-webkit-scrollbar { display:none; }
-  .slide { flex:0 0 100%; scroll-snap-align:center; aspect-ratio:4/5; position:relative; background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 10px,#f0f0f0 10px,#f0f0f0 20px); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime',monospace; color:#999; font-size:14px; }
+  .slide { flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always; aspect-ratio:4/5; position:relative; background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 10px,#f0f0f0 10px,#f0f0f0 20px); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime',monospace; color:#999; font-size:14px; }
   .slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:1px solid #111; background:rgba(255,255,255,.85); font-size:18px; cursor:pointer; z-index:2; }
   .arrow.l { left:8px; } .arrow.r { right:8px; }
@@ -63,10 +63,11 @@
   .price small { font-family:'Courier Prime',monospace; font-size:13px; color:#777; }
   .desc { margin:0; font-size:18px; line-height:1.4; }
   .opt { display:flex; align-items:center; gap:10px; border:1px solid #111; padding:12px 14px; cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; background:#fff; }
-  .opt input { accent-color:#111; width:18px; height:18px; }
+  .opt input { accent-color:#111; width:18px; height:18px; flex:none; }
   .opt:has(input:checked) { background:var(--pink1); }
-  .opt span:last-child { margin-left:auto; }
-  .total { font-family:'Courier Prime',monospace; font-size:16px; display:flex; justify-content:space-between; border-top:1px dashed #111; padding-top:12px; }
+  .opt span:last-child { margin-left:auto; text-align:right; }
+  .total { font-family:'Courier Prime',monospace; font-size:16px; display:flex; justify-content:space-between; gap:12px; border-top:1px dashed #111; padding-top:12px; }
+  .total span:last-child { text-align:right; }
   .pay { font-family:'Courier Prime',monospace; font-size:16px; letter-spacing:.06em; padding:15px; border:1px solid #111; background:#111; color:#fff; cursor:pointer; }
   .pay:hover { background:var(--pink2); color:#111; }
   .note { font-family:'Courier Prime',monospace; font-size:12px; color:#888; text-align:center; margin:0; }
@@ -107,13 +108,14 @@
   <div class="win">
     <div class="win-bar"><span>♡ buy.exe</span><div class="win-ctrl"><span>▭</span><span>▢</span><span>X</span></div></div>
     <div class="win-body buy">
-      <p class="price">€5 <small>/ lighter</small></p>
-      <p class="desc">Handmade lighter. Pick how you want it:</p>
+      <p class="price">€6.50 <small>/ lighter</small></p>
+      <p class="desc">Limited amount. Pick how you want it:</p>
 
-      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>+ €2.50</span></label>
-      <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio</span><span>free</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>+ €3.20</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio (DM to arrange)</span><span>free ↗</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="dm"><span>DM on Instagram to buy, we can talk shipping :))</span><span>↗</span></label>
 
-      <div class="total"><span>total</span><span id="total">€7.50</span></div>
+      <div class="total"><span>total</span><span id="total">€9.70</span></div>
       <button class="pay" id="pay">PAY — APPLE PAY / CARD</button>
       <p class="note" id="note">secure checkout by Stripe</p>
     </div>
@@ -122,34 +124,92 @@
 
 <!-- Buy logic -->
 <script>
-  // 1) Create two Payment Links in Stripe (see instructions) and paste them here:
-  var LINK_SHIP   = 'PASTE_STRIPE_PAYMENT_LINK_WITH_SHIPPING';
-  var LINK_PICKUP = 'PASTE_STRIPE_PAYMENT_LINK_PICKUP';
+  // Stripe Payment Link for shipping orders (pickup and DM both open Instagram):
+  var LINK_SHIP   = 'https://buy.stripe.com/cNi28raej4r5dG1cag1ZS00';
+  var LINK_DM     = 'https://www.instagram.com/bazukabazyka/';
 
-  var PRICE = 5, SHIPPING = 2.5;
+  var PRICE = 6.5, SHIPPING = 3.2;   // change these if your prices change
   function sel(){ return document.querySelector('input[name=deliv]:checked').value; }
-  function updateTotal(){
-    var t = PRICE + (sel()==='ship' ? SHIPPING : 0);
-    document.getElementById('total').textContent = '€' + t.toFixed(2);
+  function money(n){ return '€' + n.toFixed(2); }
+
+  function update(){
+    var v = sel();
+    var total = document.getElementById('total');
+    var pay = document.getElementById('pay');
+    var note = document.getElementById('note');
+    note.className = 'note';
+    if (v === 'pickup') {
+      total.textContent = money(PRICE) + ' (pay at pickup)';
+      pay.textContent = 'DM ON INSTAGRAM TO ARRANGE ↗';
+      note.textContent = 'opens @bazukabazyka on Instagram';
+    } else if (v === 'dm') {
+      total.textContent = money(PRICE) + ' + shipping (we talk in DM)';
+      pay.textContent = 'OPEN INSTAGRAM ↗';
+      note.textContent = 'opens @bazukabazyka on Instagram';
+    } else {
+      total.textContent = money(PRICE + (v === 'ship' ? SHIPPING : 0));
+      pay.textContent = 'PAY — APPLE PAY / CARD';
+      note.textContent = 'secure checkout by Stripe';
+    }
   }
-  document.querySelectorAll('input[name=deliv]').forEach(function(r){ r.addEventListener('change', updateTotal); });
-  updateTotal();
+  document.querySelectorAll('input[name=deliv]').forEach(function(r){ r.addEventListener('change', update); });
+  update();
 
   document.getElementById('pay').addEventListener('click', function(){
-    var url = sel()==='ship' ? LINK_SHIP : LINK_PICKUP;
+    var v = sel();
+    var url = v === 'ship' ? LINK_SHIP : LINK_DM;
     var note = document.getElementById('note');
     if (url.indexOf('http') !== 0) { note.textContent = 'checkout link not set up yet'; note.className = 'note err'; return; }
+    // On a phone this link opens in the Instagram app if it is installed
     window.location.href = url;
   });
 
-  // Carousel
+  // Endless carousel (works in both directions)
   var track = document.getElementById('track'), dots = document.getElementById('dots');
-  var slides = track.children.length;
-  for (var i=0;i<slides;i++){ dots.appendChild(document.createElement('i')); }
-  function setDot(){ var n = Math.round(track.scrollLeft / track.clientWidth); Array.prototype.forEach.call(dots.children, function(d,i){ d.classList.toggle('on', i===n); }); }
-  track.addEventListener('scroll', setDot); setDot();
-  document.getElementById('next').onclick = function(){ track.scrollBy({left: track.clientWidth, behavior:'smooth'}); };
-  document.getElementById('prev').onclick = function(){ track.scrollBy({left:-track.clientWidth, behavior:'smooth'}); };
+  var real = Array.prototype.slice.call(track.children);
+  var n = real.length;
+
+  // clone last slide to the front and first slide to the end
+  var firstClone = real[0].cloneNode(true), lastClone = real[n-1].cloneNode(true);
+  firstClone.setAttribute('aria-hidden', 'true');
+  lastClone.setAttribute('aria-hidden', 'true');
+  track.insertBefore(lastClone, real[0]);
+  track.appendChild(firstClone);
+
+  for (var i = 0; i < n; i++) { dots.appendChild(document.createElement('i')); }
+
+  function w(){ return track.clientWidth; }
+  function idx(){ return Math.round(track.scrollLeft / w()); }
+  function jump(i){                       // instant jump, no animation
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft = i * w();
+    requestAnimationFrame(function(){ track.style.scrollSnapType = ''; });
+  }
+  function setDot(){
+    var k = (((idx() - 1) % n) + n) % n;
+    Array.prototype.forEach.call(dots.children, function(d, j){ d.classList.toggle('on', j === k); });
+  }
+  var settleTimer;
+  function settle(){
+    var i = idx();
+    if (i === 0) jump(n);                 // on the clone of the last slide -> real last
+    else if (i === n + 1) jump(1);        // on the clone of the first slide -> real first
+    setDot();
+  }
+  track.addEventListener('scroll', function(){
+    setDot();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 90);
+  });
+  window.addEventListener('resize', function(){
+    var k = (((idx() - 1) % n) + n) % n;
+    jump(k + 1);
+  });
+  window.addEventListener('load', function(){ jump(1); setDot(); });
+  jump(1); setDot();
+
+  document.getElementById('next').onclick = function(){ track.scrollBy({left:  w(), behavior:'smooth'}); };
+  document.getElementById('prev').onclick = function(){ track.scrollBy({left: -w(), behavior:'smooth'}); };
 </script>
 
 <!-- 3D clipper (loads lighter.glb) -->
