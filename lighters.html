@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lighters — Estere Artmane</title>
+<meta name="description" content="Handmade lighters. 5 EUR. New merch.">
+<meta property="og:title" content="New merch — lighters">
+<meta property="og:description" content="Handmade lighters. 5 EUR.">
+<meta property="og:image" content="https://artmane.github.io/images/lighter-1.jpg">
+<link rel="icon" type="image/png" href="images/bazuka.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<style>
+  :root { --pink1:#f6cfe2; --pink2:#e7a3c6; --ink:#111; --paper:#f0f0f0; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#fff; color:var(--ink); font-family:'EB Garamond',serif; }
+  body { padding:24px 14px 80px; }
+  .wrap { max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+
+  .back { font-family:'Courier Prime',monospace; font-size:13px; color:var(--ink); text-decoration:none; letter-spacing:.04em; }
+  .back:hover { text-decoration:underline; }
+  h1 { font-weight:400; font-size:38px; margin:0; text-align:center; letter-spacing:.02em; }
+  .sub { font-family:'Courier Prime',monospace; font-size:13px; text-align:center; margin:-14px 0 0; color:#777; }
+
+  /* y2k window frame (matches your pink window screenshot) */
+  .win { border:1px solid #6b4a5e; border-radius:8px; background:linear-gradient(180deg,var(--pink1),var(--pink2)); padding:0 6px 6px; box-shadow:0 6px 18px rgba(120,60,90,.25); }
+  .win-bar { display:flex; align-items:center; justify-content:space-between; height:30px; padding-left:4px; font-family:'Courier Prime',monospace; font-size:13px; }
+  .win-ctrl { display:flex; border:1px solid #7a5a6c; border-top:none; border-radius:0 0 6px 6px; overflow:hidden; margin-right:-2px; }
+  .win-ctrl span { width:28px; height:18px; display:flex; align-items:center; justify-content:center; font-size:11px; background:linear-gradient(#fbeaf3,#e8b6d0); border-right:1px solid #7a5a6c; }
+  .win-ctrl span:last-child { width:42px; border-right:none; background:linear-gradient(#e48a76,#c0452f); color:#fff; font-weight:bold; }
+  .win-body { background:var(--paper); border:1px solid #555; }
+
+  /* 3D viewer */
+  #viewer { width:100%; aspect-ratio:1/1; position:relative; cursor:grab; background:radial-gradient(circle at 50% 40%,#fff,#e9e9e9); }
+  #viewer:active { cursor:grabbing; }
+  #viewer canvas { display:block; width:100%!important; height:100%!important; }
+  .hint { position:absolute; bottom:8px; left:0; right:0; text-align:center; font-family:'Courier Prime',monospace; font-size:12px; color:#888; pointer-events:none; }
+
+  /* carousel */
+  .carousel { position:relative; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:center; aspect-ratio:4/5; position:relative; background:repeating-linear-gradient(45deg,#e6e6e6,#e6e6e6 10px,#f0f0f0 10px,#f0f0f0 20px); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime',monospace; color:#999; font-size:14px; }
+  .slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .arrow { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:1px solid #111; background:rgba(255,255,255,.85); font-size:18px; cursor:pointer; z-index:2; }
+  .arrow.l { left:8px; } .arrow.r { right:8px; }
+  .arrow:hover { background:var(--pink2); }
+  .dots { display:flex; justify-content:center; gap:8px; padding:10px 0; }
+  .dots i { width:8px; height:8px; border-radius:50%; border:1px solid #111; background:#fff; }
+  .dots i.on { background:#111; }
+
+  /* buy */
+  .buy { padding:18px; display:flex; flex-direction:column; gap:14px; }
+  .price { font-size:30px; margin:0; }
+  .price small { font-family:'Courier Prime',monospace; font-size:13px; color:#777; }
+  .desc { margin:0; font-size:18px; line-height:1.4; }
+  .opt { display:flex; align-items:center; gap:10px; border:1px solid #111; padding:12px 14px; cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; background:#fff; }
+  .opt input { accent-color:#111; width:18px; height:18px; }
+  .opt:has(input:checked) { background:var(--pink1); }
+  .opt span:last-child { margin-left:auto; }
+  .total { font-family:'Courier Prime',monospace; font-size:16px; display:flex; justify-content:space-between; border-top:1px dashed #111; padding-top:12px; }
+  .pay { font-family:'Courier Prime',monospace; font-size:16px; letter-spacing:.06em; padding:15px; border:1px solid #111; background:#111; color:#fff; cursor:pointer; }
+  .pay:hover { background:var(--pink2); color:#111; }
+  .note { font-family:'Courier Prime',monospace; font-size:12px; color:#888; text-align:center; margin:0; }
+  .err { color:#c0452f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← estere artmane</a>
+  <h1>Lighters ♡</h1>
+  <p class="sub">new merch. handmade. limited.</p>
+
+  <!-- 3D MODEL -->
+  <div class="win">
+    <div class="win-bar"><span>♡ clipper.exe</span><div class="win-ctrl"><span>▭</span><span>▢</span><span>X</span></div></div>
+    <div class="win-body">
+      <div id="viewer"><div class="hint">drag to spin ↻</div></div>
+    </div>
+  </div>
+
+  <!-- IMAGES -->
+  <div class="win">
+    <div class="win-bar"><span>♡ photos.jpg</span><div class="win-ctrl"><span>▭</span><span>▢</span><span>X</span></div></div>
+    <div class="win-body carousel">
+      <button class="arrow l" id="prev" aria-label="previous">←</button>
+      <button class="arrow r" id="next" aria-label="next">→</button>
+      <div class="track" id="track">
+        <!-- Replace these with your images: put files in /images/ and keep the names, or edit the src -->
+        <div class="slide">image 1<img src="images/lighter-1.jpg" alt="" onerror="this.remove()"></div>
+        <div class="slide">image 2<img src="images/lighter-2.jpg" alt="" onerror="this.remove()"></div>
+        <div class="slide">image 3<img src="images/lighter-3.jpg" alt="" onerror="this.remove()"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <!-- BUY -->
+  <div class="win">
+    <div class="win-bar"><span>♡ buy.exe</span><div class="win-ctrl"><span>▭</span><span>▢</span><span>X</span></div></div>
+    <div class="win-body buy">
+      <p class="price">€5 <small>/ lighter</small></p>
+      <p class="desc">Handmade lighter. Pick how you want it:</p>
+
+      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>+ €2.50</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio</span><span>free</span></label>
+
+      <div class="total"><span>total</span><span id="total">€7.50</span></div>
+      <button class="pay" id="pay">PAY — APPLE PAY / CARD</button>
+      <p class="note" id="note">secure checkout by Stripe</p>
+    </div>
+  </div>
+</div>
+
+<!-- Buy logic -->
+<script>
+  // 1) Create two Payment Links in Stripe (see instructions) and paste them here:
+  var LINK_SHIP   = 'PASTE_STRIPE_PAYMENT_LINK_WITH_SHIPPING';
+  var LINK_PICKUP = 'PASTE_STRIPE_PAYMENT_LINK_PICKUP';
+
+  var PRICE = 5, SHIPPING = 2.5;
+  function sel(){ return document.querySelector('input[name=deliv]:checked').value; }
+  function updateTotal(){
+    var t = PRICE + (sel()==='ship' ? SHIPPING : 0);
+    document.getElementById('total').textContent = '€' + t.toFixed(2);
+  }
+  document.querySelectorAll('input[name=deliv]').forEach(function(r){ r.addEventListener('change', updateTotal); });
+  updateTotal();
+
+  document.getElementById('pay').addEventListener('click', function(){
+    var url = sel()==='ship' ? LINK_SHIP : LINK_PICKUP;
+    var note = document.getElementById('note');
+    if (url.indexOf('http') !== 0) { note.textContent = 'checkout link not set up yet'; note.className = 'note err'; return; }
+    window.location.href = url;
+  });
+
+  // Carousel
+  var track = document.getElementById('track'), dots = document.getElementById('dots');
+  var slides = track.children.length;
+  for (var i=0;i<slides;i++){ dots.appendChild(document.createElement('i')); }
+  function setDot(){ var n = Math.round(track.scrollLeft / track.clientWidth); Array.prototype.forEach.call(dots.children, function(d,i){ d.classList.toggle('on', i===n); }); }
+  track.addEventListener('scroll', setDot); setDot();
+  document.getElementById('next').onclick = function(){ track.scrollBy({left: track.clientWidth, behavior:'smooth'}); };
+  document.getElementById('prev').onclick = function(){ track.scrollBy({left:-track.clientWidth, behavior:'smooth'}); };
+</script>
+
+<!-- 3D clipper -->
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  var BODY_COLOR = 0xff4fa3;   // lighter body colour
+  var STICKER_URL = '';        // e.g. 'images/lighter-sticker.png' (transparent PNG) to put your art on the front
+
+  var wrap = document.getElementById('viewer');
+  var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  wrap.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+  var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+  camera.position.set(0, 0.2, 7);
+
+  var lighter = new THREE.Group();
+
+  var bodyMat = new THREE.MeshPhysicalMaterial({ color:BODY_COLOR, roughness:0.25, clearcoat:1, clearcoatRoughness:0.1 });
+  var body = new THREE.Mesh(new RoundedBoxGeometry(1.1, 2.3, 0.55, 6, 0.12), bodyMat);
+  lighter.add(body);
+
+  var metal = new THREE.MeshStandardMaterial({ color:0xd9d9d9, metalness:1, roughness:0.28 });
+  var head = new THREE.Mesh(new RoundedBoxGeometry(1.0, 0.55, 0.5, 4, 0.06), metal);
+  head.position.y = 1.425;
+  lighter.add(head);
+
+  var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 28),
+    new THREE.MeshStandardMaterial({ color:0x333333, metalness:0.9, roughness:0.5 }));
+  wheel.rotation.x = Math.PI/2;
+  wheel.position.set(-0.17, 1.72, 0);
+  lighter.add(wheel);
+
+  var nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 20), metal);
+  nozzle.position.set(0.25, 1.78, 0);
+  lighter.add(nozzle);
+
+  if (STICKER_URL) {
+    new THREE.TextureLoader().load(STICKER_URL, function(tex){
+      tex.colorSpace = THREE.SRGBColorSpace;
+      var s = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.6),
+        new THREE.MeshBasicMaterial({ map:tex, transparent:true }));
+      s.position.set(0, -0.2, 0.278);
+      lighter.add(s);
+    });
+  }
+
+  lighter.position.y = -0.25;
+  lighter.rotation.z = 0.12;
+  scene.add(lighter);
+
+  var controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableZoom = false;   // keeps page scrolling smooth on phones
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 3;
+  controls.minPolarAngle = Math.PI * 0.3;
+  controls.maxPolarAngle = Math.PI * 0.7;
+  var resume;
+  controls.addEventListener('start', function(){ controls.autoRotate = false; clearTimeout(resume); wrap.querySelector('.hint').style.display='none'; });
+  controls.addEventListener('end', function(){ resume = setTimeout(function(){ controls.autoRotate = true; }, 2500); });
+
+  function resize(){ var w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(wrap); resize();
+
+  renderer.setAnimationLoop(function(){ controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

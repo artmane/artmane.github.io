@@ -18,6 +18,53 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
 </head>
+<style>
+  #merch-popup { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(255,255,255,.55); }
+  #merch-popup.show { display:flex; }
+  .mp-win { width:min(340px,88vw); border:1px solid #6b4a5e; border-radius:8px; background:linear-gradient(180deg,#f6cfe2,#e7a3c6); padding:0 6px 6px; box-shadow:0 10px 30px rgba(120,60,90,.35); cursor:pointer; animation:mp-in .25s ease-out; }
+  @keyframes mp-in { from { transform:scale(.85); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .mp-bar { display:flex; align-items:center; justify-content:space-between; height:30px; padding-left:4px; font-family:'Courier Prime',monospace; font-size:13px; }
+  .mp-ctrl { display:flex; border:1px solid #7a5a6c; border-top:none; border-radius:0 0 6px 6px; overflow:hidden; margin-right:-2px; }
+  .mp-ctrl span { width:28px; height:18px; display:flex; align-items:center; justify-content:center; font-size:11px; background:linear-gradient(#fbeaf3,#e8b6d0); border-right:1px solid #7a5a6c; }
+  .mp-ctrl #mp-close { width:42px; border-right:none; background:linear-gradient(#e48a76,#c0452f); color:#fff; font-weight:bold; cursor:pointer; }
+  .mp-body { background:#f0f0f0; border:1px solid #555; padding:26px 18px 22px; text-align:center; }
+  .mp-body h2 { font-family:'Courier Prime',monospace; font-size:24px; line-height:1.15; margin:0 0 10px; letter-spacing:.02em; }
+  .mp-body p { font-family:'EB Garamond',serif; font-size:19px; margin:0 0 18px; }
+  .mp-btn { display:inline-block; font-family:'Courier Prime',monospace; font-size:15px; letter-spacing:.08em; padding:11px 22px; border:1px solid #111; background:#111; color:#fff; animation:mp-blink 1.1s steps(2,start) infinite; }
+  @keyframes mp-blink { 50% { background:#e7a3c6; color:#111; } }
+</style>
+
+<div id="merch-popup" aria-hidden="true">
+  <div class="mp-win" id="mp-win">
+    <div class="mp-bar">
+      <span>♡ new_merch.exe</span>
+      <div class="mp-ctrl"><span>▭</span><span>▢</span><span id="mp-close" aria-label="close">X</span></div>
+    </div>
+    <div class="mp-body">
+      <h2>NEW MERCH<br>JUST DROPPED!</h2>
+      <p>lighters ♡ €5</p>
+      <span class="mp-btn">CLICK ME</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pop = document.getElementById('merch-popup');
+  var seen = false;
+  try { seen = sessionStorage.getItem('merchPopupSeen') === '1'; } catch (e) {}
+  if (!seen) setTimeout(function () { pop.classList.add('show'); }, 1500);
+
+  function close() {
+    pop.classList.remove('show');
+    try { sessionStorage.setItem('merchPopupSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('mp-close').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(); });   // click outside = close
+  document.getElementById('mp-win').addEventListener('click', function () { window.location.href = 'lighters.html'; });
+})();
+</script>
+
 <body>
 
 <div class="layout">
