@@ -108,11 +108,11 @@
   <div class="win">
     <div class="win-bar"><span>♡ buy.exe</span><div class="win-ctrl"><span>▭</span><span>▢</span><span>X</span></div></div>
     <div class="win-body buy">
-      <p class="price">€6.50 <small>/ lighter</small></p>
+      <p class="price" id="price">€6.50 <small>/ lighter</small></p>
       <p class="desc">Limited amount. Pick how you want it:</p>
 
-      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>+ €3.20</span></label>
-      <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio (DM to arrange)</span><span>free ↗</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>€6.50 + €3.20</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio (free)</span><span>€6.50</span></label>
       <label class="opt"><input type="radio" name="deliv" value="dm"><span>DM on Instagram to buy, we can talk shipping :))</span><span>↗</span></label>
 
       <div class="total"><span>total</span><span id="total">€9.70</span></div>
@@ -124,32 +124,35 @@
 
 <!-- Buy logic -->
 <script>
-  // Stripe Payment Link for shipping orders (pickup and DM both open Instagram):
+  // Stripe Payment Links (live)
   var LINK_SHIP   = 'https://buy.stripe.com/cNi28raej4r5dG1cag1ZS00';
+  var LINK_PICKUP = 'https://buy.stripe.com/bJedR9727f5JdG12zG1ZS01';
   var LINK_DM     = 'https://www.instagram.com/bazukabazyka/';
 
-  var PRICE = 6.5, SHIPPING = 3.2;   // change these if your prices change
+  var PRICE_SHIP = 6.5, SHIPPING = 3.2, PRICE_PICKUP = 6.5;   // change these if your prices change
   function sel(){ return document.querySelector('input[name=deliv]:checked').value; }
   function money(n){ return '€' + n.toFixed(2); }
 
   function update(){
     var v = sel();
+    var price = document.getElementById('price');
     var total = document.getElementById('total');
     var pay = document.getElementById('pay');
     var note = document.getElementById('note');
     note.className = 'note';
-    if (v === 'pickup') {
-      total.textContent = money(PRICE) + ' (pay at pickup)';
-      pay.textContent = 'DM ON INSTAGRAM TO ARRANGE ↗';
-      note.textContent = 'opens @bazukabazyka on Instagram';
-    } else if (v === 'dm') {
-      total.textContent = money(PRICE) + ' + shipping (we talk in DM)';
+    if (v === 'dm') {
+      price.innerHTML = '€6.50 <small>/ lighter</small>';
+      total.textContent = '€6.50 + shipping (we talk in DM)';
       pay.textContent = 'OPEN INSTAGRAM ↗';
       note.textContent = 'opens @bazukabazyka on Instagram';
     } else {
-      total.textContent = money(PRICE + (v === 'ship' ? SHIPPING : 0));
+      var p = (v === 'ship') ? PRICE_SHIP : PRICE_PICKUP;
+      price.innerHTML = money(p) + ' <small>/ lighter</small>';
+      total.textContent = money(p + (v === 'ship' ? SHIPPING : 0));
       pay.textContent = 'PAY — APPLE PAY / CARD';
-      note.textContent = 'secure checkout by Stripe';
+      note.textContent = (v === 'pickup')
+        ? 'secure checkout by Stripe. after paying, DM @bazukabazyka to arrange pickup'
+        : 'secure checkout by Stripe';
     }
   }
   document.querySelectorAll('input[name=deliv]').forEach(function(r){ r.addEventListener('change', update); });
@@ -157,10 +160,10 @@
 
   document.getElementById('pay').addEventListener('click', function(){
     var v = sel();
-    var url = v === 'ship' ? LINK_SHIP : LINK_DM;
+    var url = v === 'ship' ? LINK_SHIP : (v === 'pickup' ? LINK_PICKUP : LINK_DM);
     var note = document.getElementById('note');
     if (url.indexOf('http') !== 0) { note.textContent = 'checkout link not set up yet'; note.className = 'note err'; return; }
-    // On a phone this link opens in the Instagram app if it is installed
+    // On a phone the Instagram link opens in the Instagram app if it is installed
     window.location.href = url;
   });
 

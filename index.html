@@ -17,8 +17,8 @@
 <meta name="twitter:image" content="images/profile_.jpg">
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
-</head>
 <style>
+  /* ── NEW MERCH POP-UP ── */
   #merch-popup { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(255,255,255,.55); }
   #merch-popup.show { display:flex; }
   .mp-win { width:min(340px,88vw); border:1px solid #6b4a5e; border-radius:8px; background:linear-gradient(180deg,#f6cfe2,#e7a3c6); padding:0 6px 6px; box-shadow:0 10px 30px rgba(120,60,90,.35); cursor:pointer; animation:mp-in .25s ease-out; }
@@ -32,8 +32,18 @@
   .mp-body p { font-family:'EB Garamond',serif; font-size:19px; margin:0 0 18px; }
   .mp-btn { display:inline-block; font-family:'Courier Prime',monospace; font-size:15px; letter-spacing:.08em; padding:11px 22px; border:1px solid #111; background:#111; color:#fff; animation:mp-blink 1.1s steps(2,start) infinite; }
   @keyframes mp-blink { 50% { background:#e7a3c6; color:#111; } }
-</style>
 
+  /* ── SHOP PAGE ── */
+  .shop-grid { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; max-width:760px; margin:0 auto; }
+  .shop-item { width:260px; max-width:100%; display:block; text-align:center; text-decoration:none; color:inherit; }
+  .shop-img { width:100%; aspect-ratio:4/5; background-size:cover; background-position:center; background-color:#eee; margin-bottom:12px; transition:opacity .15s; }
+  .shop-item:hover .shop-img { opacity:.85; }
+  .shop-item .project-label { margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<!-- NEW MERCH POP-UP -->
 <div id="merch-popup" aria-hidden="true">
   <div class="mp-win" id="mp-win">
     <div class="mp-bar">
@@ -42,7 +52,7 @@
     </div>
     <div class="mp-body">
       <h2>NEW MERCH<br>JUST DROPPED!</h2>
-      <p>lighters ♡ €5</p>
+      <p>lighter + sticker pack ♡ €6.50</p>
       <span class="mp-btn">CLICK ME</span>
     </div>
   </div>
@@ -64,8 +74,6 @@
   document.getElementById('mp-win').addEventListener('click', function () { window.location.href = 'lighters.html'; });
 })();
 </script>
-
-<body>
 
 <div class="layout">
 
@@ -178,6 +186,11 @@
       <div class="menu-section">
         <div class="menu-title" id="contact-title" onclick="showPageNoWorks('contact'); closeMobileMenu()">
           <span data-en="Contact" data-lv="Kontakti">Contact</span>
+        </div>
+      </div>
+      <div class="menu-section">
+        <div class="menu-title" id="shop-title" onclick="showPageNoWorks('shop'); closeMobileMenu()">
+          <span data-en="Shop" data-lv="Veikals">Shop</span>
         </div>
       </div>
     </div>
@@ -692,6 +705,19 @@
       </div>
     </div>
 
+    <!-- SHOP -->
+    <div id="shop" class="page">
+      <h1 class="page-title">Shop</h1>
+      <div class="shop-grid">
+        <!-- To add another product later: copy this whole <a> block and change the link, image and text -->
+        <a class="shop-item" href="lighters.html">
+          <div class="shop-img" role="img" aria-label="Lighter + sticker pack" style="background-image:url('images/lighter-3.jpg')"></div>
+          <p class="project-label">lighter + sticker pack</p>
+          <p class="project-desc">€6.50</p>
+        </a>
+      </div>
+    </div>
+
  <!-- CONTACT -->
     <div id="contact" class="page">
       <h1 class="page-title">Contact</h1>
@@ -846,7 +872,7 @@ var birdAudioPlaying = false;
     birdAudioPlaying = false;
   }
 
-  var allPageIds = ['photography','graphic','movingimage','interactive','contemporary','curation','tattoo','textpage','about','contact'];
+  var allPageIds = ['photography','graphic','movingimage','interactive','contemporary','curation','tattoo','textpage','about','contact','shop'];
 
   var subMenuMap = {
     'photography': 'photo-sub',
@@ -1084,7 +1110,8 @@ function setLang(lang) {
     'tattoo': ['Tattoo', 'Tetovējumi'],
     'textpage': ['Text', 'Teksts'],
     'about': ['About', 'Par mani'],
-    'contact': ['Contact', 'Kontakti']
+    'contact': ['Contact', 'Kontakti'],
+    'shop': ['Shop', 'Veikals']
   };
   document.querySelectorAll('.page-title').forEach(function(el) {
     const page = el.closest('.page');
