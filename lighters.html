@@ -111,9 +111,9 @@
       <p class="price" id="price">€6.50 <small>/ lighter</small></p>
       <p class="desc">Limited amount. Pick how you want it:</p>
 
-      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship to me</span><span>€6.50 + €3.20</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="ship" checked><span>ship in Latvia (Omniva)</span><span>€6.50 + €3.20</span></label>
       <label class="opt"><input type="radio" name="deliv" value="pickup"><span>pick up at the studio (free)</span><span>€6.50</span></label>
-      <label class="opt"><input type="radio" name="deliv" value="dm"><span>DM on Instagram to buy, we can talk shipping :))</span><span>↗</span></label>
+      <label class="opt"><input type="radio" name="deliv" value="dm"><span>shipping outside Latvia (Europe / international): DM me on Instagram :))</span><span>↗</span></label>
 
       <div class="total"><span>total</span><span id="total">€9.70</span></div>
       <button class="pay" id="pay">PAY — APPLE PAY / CARD</button>
@@ -142,8 +142,8 @@
     note.className = 'note';
     if (v === 'dm') {
       price.innerHTML = '€6.50 <small>/ lighter</small>';
-      total.textContent = '€6.50 + shipping (we talk in DM)';
-      pay.textContent = 'OPEN INSTAGRAM ↗';
+      total.textContent = '€6.50 + shipping to your country (we talk in DM)';
+      pay.textContent = 'DM ON INSTAGRAM ↗';
       note.textContent = 'opens @bazukabazyka on Instagram';
     } else {
       var p = (v === 'ship') ? PRICE_SHIP : PRICE_PICKUP;
