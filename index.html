@@ -12,11 +12,12 @@
 <link rel="apple-touch-icon" href="images/bazuka.png">
 <meta property="og:image" content="https://artmane.github.io/images/profile_.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="300"> 
+<meta property="og:image:width" content="300">
 <meta property="og:image:height" content="300">
 <meta name="twitter:image" content="images/profile_.jpg">
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <style>
   /* ── NEW MERCH POP-UP ── */
   #merch-popup { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(255,255,255,.55); }
@@ -32,6 +33,30 @@
   .mp-body p { font-family:'EB Garamond',serif; font-size:19px; margin:0 0 18px; }
   .mp-btn { display:inline-block; font-family:'Courier Prime',monospace; font-size:15px; letter-spacing:.08em; padding:11px 22px; border:1px solid #111; background:#111; color:#fff; animation:mp-blink 1.1s steps(2,start) infinite; }
   @keyframes mp-blink { 50% { background:#e7a3c6; color:#111; } }
+
+  /* ── NEW PORTFOLIO PROJECTS ── */
+  .new-project-image { display:block; width:100%; max-width:900px; height:auto; margin:24px auto; }
+  .mirage-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:900px; margin:24px auto 42px; align-items:start; }
+  .mirage-pair img { width:100%; height:auto; display:block; }
+  .mirage-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; margin:0 auto; align-items:start; }
+  .mirage-strip img { width:100%; height:auto; display:block; }
+  .zine-viewer { max-width:900px; margin:30px auto; }
+  .zine-spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); perspective:1200px; gap:0; background:#f4f1ed; box-shadow:0 8px 26px rgba(0,0,0,.10); }
+  .zine-spread img { display:block; width:100%; height:auto; min-width:0; cursor:zoom-in; }
+  .zine-spread.turning { animation:zine-turn .38s ease; }
+  @keyframes zine-turn { 0% { opacity:1; transform:rotateY(0); } 50% { opacity:.45; transform:rotateY(8deg); } 100% { opacity:1; transform:rotateY(0); } }
+  .zine-controls { display:flex; justify-content:center; align-items:center; gap:22px; margin-top:14px; font-family:'Courier Prime',monospace; font-size:13px; }
+  .zine-controls button { border:1px solid #aaa; background:transparent; padding:7px 13px; color:#111; cursor:pointer; }
+  .zine-controls button:hover { border-color:#0000ee; color:#0000ee; }
+  .model-viewer-wrap { width:100%; max-width:720px; margin:28px auto; background:#f4f4f4; }
+  .model-viewer-wrap model-viewer { display:block; width:100%; height:min(65vw,520px); min-height:300px; background:#f4f4f4; }
+  .project-link-out a { color:inherit; }
+  @media (max-width:600px) {
+    .mirage-pair { gap:10px; }
+    .mirage-strip { gap:6px; }
+    .zine-controls { gap:10px; }
+    .model-viewer-wrap model-viewer { height:380px; }
+  }
 
   /* ── SHOP PAGE ── */
   .shop-grid { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; max-width:760px; margin:0 auto; }
@@ -87,7 +112,7 @@
         <span data-en="Works" data-lv="Darbi">Works</span>
       </div>
       <div class="submenu" id="works-sub">
-        
+       
    <div class="submenu-item" id="tattoo-item" onclick="showPage('tattoo'); closeMobileMenu()">
           <span data-en="tattoo" data-lv="tetovējumi">tattoo</span>
         </div>
@@ -114,8 +139,10 @@
         <div class="project-links" id="graphic-sub">
   <div class="project-link" id="link-graffiti" onclick="goToProject('graphic','graffiti')" data-en="graffiti on skin" data-lv="grafiti uz ādas">graffiti on skin</div>
   <div class="project-link" id="link-screenprint" onclick="goToProject('graphic','screenprint')" data-en="screen print" data-lv="sietspiede">screen print</div>
+  <div class="project-link" id="link-mirage" onclick="goToProject('graphic','mirage')" data-en="mirage" data-lv="mirage">mirage</div>
   <div class="project-link" id="link-tshirt" onclick="goToProject('graphic','tshirt')" data-en="t-shirt design" data-lv="t-kreklu dizains">t-shirt design</div>
   <div class="project-link" id="link-zine" onclick="goToProject('graphic','zine')" data-en="zine for remi" data-lv="zīns remi patversmei">zine for remi</div>
+  <div class="project-link" id="link-ziepjutrauks" onclick="goToProject('graphic','ziepjutrauks')" data-en="ziepjutrauks" data-lv="ziepjutrauks">ziepjutrauks</div>
   <div class="project-link" id="link-laivu" onclick="goToProject('graphic','laivu')" data-en="laivu brauciens" data-lv="laivu brauciens">laivu brauciens</div>
   <div class="project-link" id="link-ziedonis" onclick="goToProject('graphic','ziedonis')" data-en="ziedonis museum" data-lv="ziedoņa muzejs">ziedonis museum</div>
 </div>
@@ -127,6 +154,7 @@
   <div class="project-link" id="link-gifhead" onclick="goToProject('movingimage','gifhead')" data-en="gif trilogy — head" data-lv="gif triloģija — galva">gif trilogy — head</div>
   <div class="project-link" id="link-whitenoise" onclick="goToProject('movingimage','whitenoise')" data-en="white noise" data-lv="baltais troksnis">white noise</div>
   <div class="project-link" id="link-stopmotion" onclick="goToProject('movingimage','stopmotion')" data-en="stop-motion" data-lv="stop-motion">stop-motion</div>
+  <div class="project-link" id="link-triplets" onclick="goToProject('movingimage','triplets')" data-en="triplets" data-lv="triplets">triplets</div>
 </div>
 
 <div class="project-links" id="interactive-sub">
@@ -136,6 +164,7 @@
 <div class="project-links" id="contemporary-sub">
   <div class="project-link" id="link-bird" onclick="goToProject('contemporary','bird')" data-en="bird" data-lv="putns">bird</div>
   <div class="project-link" id="link-selfportrait" onclick="goToProject('contemporary','selfportrait')" data-en="self-portrait" data-lv="pašportrets">self-portrait</div>
+  <div class="project-link" id="link-tuksums" onclick="goToProject('contemporary','tuksums')" data-en="tukšums" data-lv="tukšums">tukšums</div>
 </div>
 
 <div class="project-links" id="text-sub">
@@ -143,6 +172,13 @@
   <div class="project-link" id="link-gaisma" onclick="goToProject('textpage','gaisma')" data-en="gaismas atmiņa" data-lv="gaismas atmiņa">gaismas atmiņa</div>
   <div class="project-link" id="link-graffititext" onclick="goToProject('textpage','graffititext')" data-en="graffiti on skin" data-lv="grafiti uz ādas">graffiti on skin</div>
 </div>
+
+        <div class="submenu-item" id="games-item" onclick="toggleSection('games'); closeMobileMenu()">
+          <span data-en="games" data-lv="spēles">games</span>
+        </div>
+        <div class="project-links" id="games-sub">
+          <div class="project-link" id="link-slowdawn" onclick="goToProject('games','slowdawn')" data-en="slow dawn" data-lv="slow dawn">slow dawn</div>
+        </div>
 
         <div class="submenu-item" id="interactive-item" onclick="toggleSection('interactive'); closeMobileMenu()">
           <span data-en="interactive" data-lv="interaktīvs">interactive</span>
@@ -157,6 +193,7 @@
         <div class="project-links" id="contemporary-sub">
           <div class="project-link" id="link-bird" onclick="goToProject('contemporary','bird')">bird</div>
           <div class="project-link" id="link-selfportrait" onclick="goToProject('contemporary','selfportrait')">self-portrait</div>
+          <div class="project-link" id="link-tuksums-visible" onclick="goToProject('contemporary','tuksums')">tukšums</div>
         </div>
 
         <div class="submenu-item" id="curation-item" onclick="showPage('curation'); closeMobileMenu()">
@@ -224,7 +261,7 @@
 
         <div class="book-container">
           <input type="checkbox" id="flip-1" class="flip-control" style="display:none;">
-          
+         
           <div class="book-page left-side-base">
             <div class="page-side">
               <img id="page-left" src="images/notebook1.png" alt="">
@@ -408,6 +445,21 @@
       </div>
       <div class="project-divider"></div>
 
+      <div class="project-section" id="mirage">
+        <p class="project-label">Mirage</p>
+        <p class="project-desc">A series of ten screen prints in which an image of me as a child disappears layer by layer, the way memory does.</p>
+        <div class="mirage-pair">
+          <img src="images/mirage-first.jpg" alt="Mirage — first image in the series">
+          <img src="images/mirage-last.jpg" alt="Mirage — final image in the series">
+        </div>
+        <div class="mirage-strip">
+          <img src="images/mirage-strip-1.jpg" alt="Mirage screen print sequence 1">
+          <img src="images/mirage-strip-2.jpg" alt="Mirage screen print sequence 2">
+          <img src="images/mirage-strip-3.jpg" alt="Mirage screen print sequence 3">
+        </div>
+      </div>
+      <div class="project-divider"></div>
+
       <div class="project-section" id="tshirt">
         <p class="project-label">T-shirt Design</p>
         <p class="project-desc">These T-shirt designs created in collaboration with the creative collective Lonexone during an internship explore image-making within everyday circulation. Printed on both sides, the designs push the boundary between abstract forms and objects we recognize.</p>
@@ -422,6 +474,23 @@
         <img src="images/cv_new-05.png" alt="">
         <img src="images/cv_new-06.png" alt="">
         <img src="images/cv_new-07.png" alt="">
+      </div>
+      <div class="project-divider"></div>
+
+      <div class="project-section" id="ziepjutrauks">
+        <p class="project-label">Ziepjutrauks</p>
+        <p class="project-desc">This zine explores the memories and unknown stories hidden inside an old camera my grandmother found on a bench when I was little. It brings together photographs from my childhood and images of people I know nothing about. Using these photographs, camera settings and other details, I created a fictional world with fake passports and imagined versions of what these strangers might look like today. The project plays with memory, identity and the mystery of other people’s lives.</p>
+        <div class="zine-viewer" aria-label="Ziepjutrauks zine flip-through">
+          <div class="zine-spread" id="zine-spread">
+            <img id="zine-left" src="images/ziepjutrauks-01.jpg" alt="Ziepjutrauks zine page 1">
+            <img id="zine-right" src="images/ziepjutrauks-02.jpg" alt="Ziepjutrauks zine page 2">
+          </div>
+          <div class="zine-controls">
+            <button type="button" onclick="changeZineSpread(-1)" aria-label="Previous zine spread">←</button>
+            <span id="zine-count">1–2 / 16</span>
+            <button type="button" onclick="changeZineSpread(1)" aria-label="Next zine spread">→</button>
+          </div>
+        </div>
       </div>
       <div class="project-divider"></div>
 
@@ -486,6 +555,29 @@
         <p class="project-label">Stop-Motion Animation</p>
         <p class="project-desc">A stop-motion animation telling a playful story about a character who cannot decide what to watch on TV. The project was also an experiment in lighting, set design, camera work, and editing, allowing exploration of narrative through controlled visual construction.</p>
         <video id="stopmotion-video" src="videos/ESTERE_artmane_VKN.mp4" controls class="full-video" preload="metadata"></video>
+      </div>
+      <div class="project-divider"></div>
+
+      <div class="project-section" id="triplets">
+        <p class="project-label">Triplets</p>
+        <p class="project-desc">We often get so caught up in our own little worlds that we forget to notice the people and life around us. In this video, different versions of me sit in separate chairs, each focused on something different. Even when we share the same space, we can feel disconnected, absorbed in our own worlds and unaware of one another.</p>
+        <div class="iframe-wrap">
+          <iframe src="https://www.youtube.com/embed/1bC_lIblg_I" title="Triplets" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="games" class="page">
+      <h1 class="page-title">Games</h1>
+      <div class="project-section" id="slowdawn">
+        <p class="project-label">Slow Dawn — The space between spaces</p>
+        <p class="project-desc">Explore and wander around this strange, unfamiliar place. You have no memory of how you got here, or why everything feels so familiar. Surrounded by an unusual landscape, you notice mysterious and weird things. Follow the orb or don't. Maybe there's a reason you're here. Maybe there isn't. An experimental indie game created by me, with original sound compositions also by me.</p>
+        <img class="new-project-image" src="images/slowdawn.png" alt="Slow Dawn game">
+        <p class="project-link-out"><a href="https://bazyka47.itch.io/slowdawn" target="_blank" rel="noopener">Play / download Slow Dawn on itch.io ↗</a></p>
+        <div class="iframe-wrap">
+          <iframe src="https://www.youtube.com/embed/PE_EsW5kTkM" title="Slow Dawn trailer" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+        </div>
       </div>
     </div>
 
@@ -555,6 +647,18 @@
       </div>
       <div class="project-divider"></div>
 
+      <div class="project-divider"></div>
+
+      <div class="project-section" id="tuksums">
+        <p class="project-label">Tukšums</p>
+        <p class="project-desc">A 3D-printed text work. The Latvian word “tukšums” (emptiness) presses out from beneath a cloth, but when the cloth is turned over, there is nothing underneath. It is both the word and the emptiness.</p>
+        <img class="new-project-image" src="images/tuksums.jpg" alt="Tukšums — 3D-printed text beneath a cloth">
+        <div class="model-viewer-wrap">
+          <model-viewer src="images/tuksums.glb" alt="Interactive 3D model of Tukšums" camera-controls auto-rotate shadow-intensity="1" exposure="1" interaction-prompt="auto"></model-viewer>
+        </div>
+      </div>
+      <div class="project-divider"></div>
+
       <div class="project-section" id="selfportrait">
         <p class="project-label">Self-Portrait</p>
         <p class="project-desc">Self-portrait based on my passport photo taken at age five. The photographer asked me not to smile so much, and that small comment quietly reshaped the way I smiled until high school. It reflects on how a fleeting remark can imprint itself onto the body, altering expression, confidence, and self-perception over time.</p>
@@ -591,7 +695,7 @@
   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DP1Gh9fDLl5/" data-instgrm-version="14" style="max-width:400px;width:100%;margin:0 auto;"></blockquote>
   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/C22JQ75CjGj/" data-instgrm-version="14" style="max-width:400px;width:100%;margin:0 auto;"></blockquote>
   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DVtOlkujKlI/" data-instgrm-version="14" style="max-width:400px;width:100%;margin:0 auto;"></blockquote>
-  
+ 
   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWgh5xljJFc/" data-instgrm-version="14" style="max-width:400px;width:100%;margin:0 auto;"></blockquote>
   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DRmZcfPDOJb/" data-instgrm-version="14" style="max-width:400px;width:100%;margin:0 auto;"></blockquote>
 </div>
@@ -642,6 +746,14 @@
         <div class="cv-body" id="cv-body">
           <div class="cv-section">
             <h3 class="cv-heading">Experience</h3>
+            <div class="cv-year">2026</div>
+            <ul>
+              <li>Tattoo artist at guest spots in 5 countries and 7 cities</li>
+              <li>Game design for <em>Slow Dawn</em></li>
+              <li>Painting series for Jaunmarka</li>
+              <li>Custom lighter merchandise design and release</li>
+              <li>Web design for this portfolio website :)</li>
+            </ul>
             <div class="cv-year">2025</div>
             <ul>
               <li>Participant in group exhibition <em>Idēt, muldēt, klusēt</em> at Jaunmoku pils</li>
@@ -675,7 +787,7 @@
           <div class="cv-section">
             <h3 class="cv-heading">Education</h3>
             <ul>
-              <li>Art Academy of Latvia — Visual Communication BA (ongoing, year 2)</li>
+              <li>Art Academy of Latvia — Visual Communication BA (ongoing, year 3)</li>
               <li>Latvian Centre for Contemporary Art — Art Critics School</li>
               <li>New Theatre Institute of Latvia — Mentorship in Curatorial Practice</li>
               <li>MIKC Riga School of Design and Art — Commercial Design</li>
@@ -753,7 +865,9 @@ var cvOpen = false;
 var currentPage = '';
 var currentLang = 'en';
 var soundOn = false;
-var birdAudioPlaying = false;
+  var birdAudioPlaying = false;
+  var zineSpreadIndex = 0;
+  var zineSpreadCount = 8;
 
   // Slideshow
   var currentSpreadIndex = 0;
@@ -791,10 +905,10 @@ var birdAudioPlaying = false;
     if (n > 0) {
       // --- FORWARD (Right to Left) ---
       targetIndex = (currentSpreadIndex + 1) % spreads.length;
-      
+     
       pLeftBack.src = "images/" + spreads[targetIndex][0];
       pRightUnder.src = "images/" + spreads[targetIndex][1];
-      
+     
       movingPage.style.transition = "transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)";
       movingPage.style.transform = "rotateY(-180deg)";
 
@@ -802,7 +916,7 @@ var birdAudioPlaying = false;
         currentSpreadIndex = targetIndex;
         pLeft.src = "images/" + spreads[currentSpreadIndex][0];
         pRightFront.src = "images/" + spreads[currentSpreadIndex][1];
-        
+       
         movingPage.style.transition = "none";
         movingPage.style.transform = "rotateY(0deg)";
         isAnimating = false;
@@ -828,12 +942,12 @@ var birdAudioPlaying = false;
         // 4. Update the STATIC LEFT and the FRONT of the flap while hidden
         pLeft.src = "images/" + spreads[targetIndex][0];
         pRightFront.src = "images/" + spreads[targetIndex][1];
-        
+       
         // 5. Show and swing back
         movingPage.style.opacity = "1";
         movingPage.style.transition = "transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)";
         movingPage.style.transform = "rotateY(0deg)";
-        
+       
         setTimeout(() => {
           currentSpreadIndex = targetIndex;
           // 6. FINALLY update the background right page after it's been covered
@@ -843,17 +957,38 @@ var birdAudioPlaying = false;
       }, 50);
     }
   }
-  
+ 
   function finalizeFlip() {
     const checker = document.getElementById('flip-1');
     // Clean up: make sure the static images match the new spread
     document.getElementById('page-left').src = "images/" + spreads[currentSpreadIndex][0];
     document.getElementById('page-right-front').src = "images/" + spreads[currentSpreadIndex][1];
-    
+   
     checker.style.transition = "none";
     checker.checked = false; // Reset for next time
     isAnimating = false;
   }
+  function changeZineSpread(direction) {
+    var next = (zineSpreadIndex + direction + zineSpreadCount) % zineSpreadCount;
+    var spread = document.getElementById('zine-spread');
+    if (!spread) return;
+    spread.classList.remove('turning');
+    void spread.offsetWidth;
+    spread.classList.add('turning');
+    window.setTimeout(function() {
+      zineSpreadIndex = next;
+      var leftNum = zineSpreadIndex * 2 + 1;
+      var rightNum = leftNum + 1;
+      var left = document.getElementById('zine-left');
+      var right = document.getElementById('zine-right');
+      left.src = 'images/ziepjutrauks-' + String(leftNum).padStart(2, '0') + '.jpg';
+      right.src = 'images/ziepjutrauks-' + String(rightNum).padStart(2, '0') + '.jpg';
+      left.alt = 'Ziepjutrauks zine page ' + leftNum;
+      right.alt = 'Ziepjutrauks zine page ' + rightNum;
+      document.getElementById('zine-count').textContent = leftNum + '–' + rightNum + ' / 16';
+    }, 170);
+  }
+
   function toggleBirdAudio() {
     var audio = document.getElementById('bird-audio');
     if (!audio) return;
@@ -872,12 +1007,13 @@ var birdAudioPlaying = false;
     birdAudioPlaying = false;
   }
 
-  var allPageIds = ['photography','graphic','movingimage','interactive','contemporary','curation','tattoo','textpage','about','contact','shop'];
+  var allPageIds = ['photography','graphic','movingimage','games','interactive','contemporary','curation','tattoo','textpage','about','contact','shop'];
 
   var subMenuMap = {
     'photography': 'photo-sub',
     'graphic': 'graphic-sub',
     'movingimage': 'movingimage-sub',
+    'games': 'games-sub',
     'interactive': 'interactive-sub',
     'contemporary': 'contemporary-sub',
     'textpage': 'text-sub'
@@ -887,6 +1023,7 @@ var birdAudioPlaying = false;
     'photography': 'photo-item',
     'graphic': 'graphic-item',
     'movingimage': 'movingimage-item',
+    'games': 'games-item',
     'interactive': 'interactive-item',
     'contemporary': 'contemporary-item',
     'curation': 'curation-item',
@@ -920,7 +1057,7 @@ var birdAudioPlaying = false;
       e.stopPropagation();
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
-      
+     
       lightboxImg.src = this.src;
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden'; // Stop background scrolling
@@ -976,7 +1113,7 @@ var birdAudioPlaying = false;
       worksVisited = true;
       document.getElementById('works-sub').classList.add('open');
       document.getElementById('works-title').classList.add('active');
-      
+     
       // Automatically opens photography on first click
       toggleSection('photography');
     } else {
@@ -1104,6 +1241,7 @@ function setLang(lang) {
     'photography': ['Photography', 'Fotogrāfija'],
     'graphic': ['Graphic Work', 'Grafiskais darbs'],
     'movingimage': ['Moving Image', 'Kustīgais attēls'],
+    'games': ['Games', 'Spēles'],
     'interactive': ['Interactive', 'Interaktīvs'],
     'contemporary': ['Contemporary', 'Laikmetīgs'],
     'curation': ['Curation', 'Kuratorija'],
@@ -1170,7 +1308,11 @@ function setLang(lang) {
     // GRAPHIC WORK
     'Graffiti on Skin': 'Grafiti uz ādas',
     'While everything is subject to disappearance, this project reflects on permanence in a world of constant evanescence. Tattoos remain as lasting marks on a living body, existing between endurance and inevitable change. Publication in Mākslas Žurnāls.': 'Kamēr viss ir pakļauts izzušanai, šis projekts pārdoma pastāvīgumu pasaulē, kurā viss ir īslaicīgs. Tetovējumi paliek kā paliekošas zīmes uz dzīva ķermeņa, pastāvot starp izturību un neizbēgamām pārmaiņām. Publikācija Mākslas Žurnālā.',
-    'Screen Print': 'Sietspiede',
+     'Screen Print': 'Sietspiede',
+     'Mirage': 'Mirage',
+     'A series of ten screen prints in which an image of me as a child disappears layer by layer, the way memory does.': 'Desmit sietspiedes darbu sērija, kurā mans bērnības attēls ar katru slāni izzūd, tāpat kā atmiņa.',
+     'Ziepjutrauks': 'Ziepjutrauks',
+     'This zine explores the memories and unknown stories hidden inside an old camera my grandmother found on a bench when I was little. It brings together photographs from my childhood and images of people I know nothing about. Using these photographs, camera settings and other details, I created a fictional world with fake passports and imagined versions of what these strangers might look like today. The project plays with memory, identity and the mystery of other people’s lives.': 'Šis zīns pēta atmiņas un nezināmos stāstus, kas slēpjas vecā fotokamerā, kuru bērnībā uz soliņa atrada mana vecmāmiņa. Tajā apvienotas manas bērnības fotogrāfijas un attēli ar cilvēkiem, par kuriem neko nezinu. Izmantojot šīs fotogrāfijas, kameras iestatījumus un citas detaļas, es izveidoju izdomātu pasauli ar viltotām pasēm un iztēlotām versijām par to, kā šie svešinieki varētu izskatīties šodien. Projekts spēlējas ar atmiņu, identitāti un citu cilvēku dzīves noslēpumu.',
     'Screen print work exploring layered image and text as a surface for meaning.': 'Sietspiedes darbs, kas pēta slāņainu attēlu un tekstu kā nozīmes virsmu.',
     'T-shirt Design': 'T-kreklu dizains',
     'These T-shirt designs created in collaboration with the creative collective Lonexone during an internship explore image-making within everyday circulation. Printed on both sides, the designs push the boundary between abstract forms and objects we recognize.': 'Šie t-kreklu dizaini, veidoti sadarbībā ar radošo kolektīvu Lonexone prakses laikā, pēta attēlu radīšanu ikdienas apritē. Drukāti abās pusēs, dizaini pārbauda robežu starp abstraktām formām un mums pazīstamiem objektiem.',
@@ -1186,10 +1328,16 @@ function setLang(lang) {
     'Three animated works exploring the face as subject — expression, stillness, and noise.': 'Trīs animēti darbi, kas pēta seju kā subjektu — izteiksmi, klusumu un troksni.',
     'White Noise': 'Baltais troksnis',
     'An image-by-image close-up using repetition and duration to evoke a moment of pause and introspection, similar to the mental state one can experience during a shower. The work reflects on how one gradually lets go of external stimuli, entering a focused, almost meditative state.': 'Attēls pēc attēla tuvplāns, kas izmanto atkārtojumu un ilgumu, lai izraisītu pauzes un introspekcijas mirkli, līdzīgi garīgajam stāvoklim, ko var piedzīvot dušas laikā. Darbs pārdoma to, kā cilvēks pakāpeniski atbrīvojas no ārējiem stimuliem, nonākot koncentrētā, gandrīz meditātīvā stāvoklī.',
-    'Stop-Motion Animation': 'Stop-motion animācija',
+     'Stop-Motion Animation': 'Stop-motion animācija',
+     'Triplets': 'Triplets',
+     'We often get so caught up in our own little worlds that we forget to notice the people and life around us. In this video, different versions of me sit in separate chairs, each focused on something different. Even when we share the same space, we can feel disconnected, absorbed in our own worlds and unaware of one another.': 'Mēs bieži tik ļoti iegrimstam savās mazajās pasaulēs, ka aizmirstam pamanīt apkārtējos cilvēkus un dzīvi. Šajā video dažādas manas versijas sēž atsevišķos krēslos, katra pievēršoties kaut kam citam. Pat atrodoties vienā telpā, mēs varam justies atsvešināti, iegrimuši savās pasaulēs un nepamanot cits citu.',
     'A stop-motion animation telling a playful story about a character who cannot decide what to watch on TV. The project was also an experiment in lighting, set design, camera work, and editing, allowing exploration of narrative through controlled visual construction.': 'Stop-motion animācija, kas stāsta rotaļīgu stāstu par varoni, kurš nevar izlemt, ko skatīties televizorā. Projekts bija arī eksperiments apgaismojumā, dekorāciju dizainā, kameras darbā un montāžā, ļaujot izpētīt naratīvu caur kontrolētu vizuālo konstrukciju.',
 
     // INTERACTIVE
+     'Slow Dawn — The space between spaces': 'Slow Dawn — The space between spaces',
+     "Explore and wander around this strange, unfamiliar place. You have no memory of how you got here, or why everything feels so familiar. Surrounded by an unusual landscape, you notice mysterious and weird things. Follow the orb or don't. Maybe there's a reason you're here. Maybe there isn't. An experimental indie game created by me, with original sound compositions also by me.": 'Izpēti un klīsti pa šo savādo, nepazīstamo vietu. Tu neatceries, kā šeit nokļuvi un kāpēc viss šķiet tik pazīstams. Neparastas ainavas ieskauts, tu pamani noslēpumainas un dīvainas lietas. Seko gaismas lodei vai neseko. Varbūt ir kāds iemesls, kāpēc tu esi šeit. Varbūt tāda nav. Eksperimentāla neatkarīgā spēle, ko veidoju es; arī skaņdarbi ir manis radīti.',
+     'Tukšums': 'Tukšums',
+     'A 3D-printed text work. The Latvian word “tukšums” (emptiness) presses out from beneath a cloth, but when the cloth is turned over, there is nothing underneath. It is both the word and the emptiness.': '3D drukāts teksta darbs. Latviešu vārds “tukšums” izspiežas no auduma apakšas, bet, apgriežot audumu, zem tā nekā nav. Tas vienlaikus ir gan vārds, gan tukšums.',
     '360 Eyes': '360 acis',
     'An interactive 360° video. Click and drag to look around.': 'Interaktīvs 360° video. Klikšķini un velc, lai paskatītos apkārt.',
 
@@ -1242,6 +1390,14 @@ function setLang(lang) {
 
     if (cvSections[0]) cvSections[0].innerHTML = `
       <h3 class="cv-heading">Pieredze</h3>
+      <div class="cv-year">2026</div>
+      <ul>
+        <li>Tetovēšanas māksliniece viesmākslinieces vizītēs 5 valstīs un 7 pilsētās</li>
+        <li>Spēles dizains spēlei <em>Slow Dawn</em></li>
+        <li>Gleznu sērija Jaunmarkai</li>
+        <li>Pielāgotu šķiltavu merch dizains un izlaide</li>
+        <li>Šīs mājaslapas dizains :)</li>
+      </ul>
       <div class="cv-year">2025</div>
       <ul>
         <li>Dalībniece grupas izstādē <em>Idēt, muldēt, klusēt</em> Jaunmoku pilī</li>
@@ -1275,7 +1431,7 @@ function setLang(lang) {
     if (cvSections[1]) cvSections[1].innerHTML = `
       <h3 class="cv-heading">Izglītība</h3>
       <ul>
-        <li>Latvijas Mākslas akadēmija — Vizuālās komunikācijas BA (turpinās, 2. kurss)</li>
+        <li>Latvijas Mākslas akadēmija — Vizuālās komunikācijas BA (turpinās, 3. kurss)</li>
         <li>Latvijas Laikmetīgās mākslas centrs — Mākslas kritiķu skola</li>
         <li>Jaunā teātra institūts — Mentorings kuratoriskajā praksē</li>
         <li>MIKC Rīgas Dizaina un mākslas skola — Komerciālais dizains</li>
@@ -1307,6 +1463,14 @@ function setLang(lang) {
 
     if (cvSections[0]) cvSections[0].innerHTML = `
       <h3 class="cv-heading">Experience</h3>
+      <div class="cv-year">2026</div>
+      <ul>
+        <li>Tattoo artist at guest spots in 5 countries and 7 cities</li>
+        <li>Game design for <em>Slow Dawn</em></li>
+        <li>Painting series for Jaunmarka</li>
+        <li>Custom lighter merchandise design and release</li>
+        <li>Web design for this portfolio website :)</li>
+      </ul>
       <div class="cv-year">2025</div>
       <ul>
         <li>Participant in group exhibition <em>Idēt, muldēt, klusēt</em> at Jaunmoku pils</li>
@@ -1340,7 +1504,7 @@ function setLang(lang) {
     if (cvSections[1]) cvSections[1].innerHTML = `
       <h3 class="cv-heading">Education</h3>
       <ul>
-        <li>Art Academy of Latvia — Visual Communication BA (ongoing, year 2)</li>
+        <li>Art Academy of Latvia — Visual Communication BA (ongoing, year 3)</li>
         <li>Latvian Centre for Contemporary Art — Art Critics School</li>
         <li>New Theatre Institute of Latvia — Mentorship in Curatorial Practice</li>
         <li>MIKC Riga School of Design and Art — Commercial Design</li>
@@ -1384,4 +1548,4 @@ window.addEventListener('scroll', function() {
 </script>
 
 </body>
-</html> 
+</html>
