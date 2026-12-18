@@ -48,8 +48,8 @@
   .zine-controls { display:flex; justify-content:center; align-items:center; gap:22px; margin-top:14px; font-family:'Courier Prime',monospace; font-size:13px; }
   .zine-controls button { border:1px solid #aaa; background:transparent; padding:7px 13px; color:#111; cursor:pointer; }
   .zine-controls button:hover { border-color:#0000ee; color:#0000ee; }
-  .model-viewer-wrap { width:100%; max-width:720px; margin:28px auto; background:#f4f4f4; }
-  .model-viewer-wrap model-viewer { display:block; width:100%; height:min(65vw,520px); min-height:300px; background:#f4f4f4; }
+  .model-viewer-wrap { width:100%; max-width:720px; margin:28px auto; background:#e9e9e9; }
+  .model-viewer-wrap model-viewer { display:block; width:100%; height:min(65vw,520px); min-height:300px; background:#e9e9e9; }
   .project-link-out a { color:inherit; }
   @media (max-width:600px) {
     .mirage-pair { gap:10px; }
@@ -162,9 +162,9 @@
 </div>
 
 <div class="project-links" id="contemporary-sub">
+  <div class="project-link" id="link-tuksums" onclick="goToProject('contemporary','tuksums')" data-en="tukšums" data-lv="tukšums">tukšums</div>
   <div class="project-link" id="link-bird" onclick="goToProject('contemporary','bird')" data-en="bird" data-lv="putns">bird</div>
   <div class="project-link" id="link-selfportrait" onclick="goToProject('contemporary','selfportrait')" data-en="self-portrait" data-lv="pašportrets">self-portrait</div>
-  <div class="project-link" id="link-tuksums" onclick="goToProject('contemporary','tuksums')" data-en="tukšums" data-lv="tukšums">tukšums</div>
 </div>
 
 <div class="project-links" id="text-sub">
@@ -191,9 +191,9 @@
           <span data-en="contemporary" data-lv="laikmetīgs">contemporary</span>
         </div>
         <div class="project-links" id="contemporary-sub">
+          <div class="project-link" id="link-tuksums-visible" onclick="goToProject('contemporary','tuksums')">tukšums</div>
           <div class="project-link" id="link-bird" onclick="goToProject('contemporary','bird')">bird</div>
           <div class="project-link" id="link-selfportrait" onclick="goToProject('contemporary','selfportrait')">self-portrait</div>
-          <div class="project-link" id="link-tuksums-visible" onclick="goToProject('contemporary','tuksums')">tukšums</div>
         </div>
 
         <div class="submenu-item" id="curation-item" onclick="showPage('curation'); closeMobileMenu()">
@@ -482,12 +482,12 @@
         <p class="project-desc">This zine explores the memories and unknown stories hidden inside an old camera my grandmother found on a bench when I was little. It brings together photographs from my childhood and images of people I know nothing about. Using these photographs, camera settings and other details, I created a fictional world with fake passports and imagined versions of what these strangers might look like today. The project plays with memory, identity and the mystery of other people’s lives.</p>
         <div class="zine-viewer" aria-label="Ziepjutrauks zine flip-through">
           <div class="zine-spread" id="zine-spread">
-            <img id="zine-left" src="images/ziepjutrauks-01.jpg" alt="Ziepjutrauks zine page 1">
-            <img id="zine-right" src="images/ziepjutrauks-02.jpg" alt="Ziepjutrauks zine page 2">
+            <img id="zine-left" src="images/ziepjutrauks-16.jpg" alt="Ziepjutrauks zine page 16">
+            <img id="zine-right" src="images/ziepjutrauks-1.jpg" alt="Ziepjutrauks zine page 1">
           </div>
           <div class="zine-controls">
             <button type="button" onclick="changeZineSpread(-1)" aria-label="Previous zine spread">←</button>
-            <span id="zine-count">1–2 / 16</span>
+            <span id="zine-count">16–1 / 16</span>
             <button type="button" onclick="changeZineSpread(1)" aria-label="Next zine spread">→</button>
           </div>
         </div>
@@ -573,7 +573,7 @@
       <div class="project-section" id="slowdawn">
         <p class="project-label">Slow Dawn — The space between spaces</p>
         <p class="project-desc">Explore and wander around this strange, unfamiliar place. You have no memory of how you got here, or why everything feels so familiar. Surrounded by an unusual landscape, you notice mysterious and weird things. Follow the orb or don't. Maybe there's a reason you're here. Maybe there isn't. An experimental indie game created by me, with original sound compositions also by me.</p>
-        <img class="new-project-image" src="images/slowdawn.png" alt="Slow Dawn game">
+        <img class="new-project-image" src="images/slowdawn.jpg" alt="Slow Dawn game">
         <p class="project-link-out"><a href="https://bazyka47.itch.io/slowdawn" target="_blank" rel="noopener">Play / download Slow Dawn on itch.io ↗</a></p>
         <div class="iframe-wrap">
           <iframe src="https://www.youtube.com/embed/PE_EsW5kTkM" title="Slow Dawn trailer" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
@@ -596,6 +596,18 @@
     <!-- CONTEMPORARY -->
     <div id="contemporary" class="page">
       <h1 class="page-title">Contemporary</h1>
+
+      <div class="project-section" id="tuksums">
+        <p class="project-label">Tukšums</p>
+        <p class="project-desc">A 3D-printed text work. The Latvian word “tukšums” (emptiness) presses out from beneath a cloth, but when the cloth is turned over, there is nothing underneath. It is both the word and the emptiness.</p>
+        <div class="model-viewer-wrap">
+          <model-viewer src="images/tuksums.glb" alt="Interactive 3D model of Tukšums" camera-controls auto-rotate shadow-intensity="1.5" shadow-softness="0.6" exposure="0.5" environment-image="neutral" tone-mapping="commerce" interaction-prompt="auto"></model-viewer>
+        </div>
+        <img class="new-project-image" src="images/tuksums.jpg" alt="Tukšums — 3D-printed text beneath a cloth">
+      </div>
+      <div class="project-divider"></div>
+
+      <div class="project-divider"></div>
 
       <div class="project-section" id="bird">
         <p class="project-label">Bird</p>
@@ -643,18 +655,6 @@
           <p>As many of you know →<br>
           I have vowed never to stop my activism →<br>
           until the bird dies → or I do.</p>
-        </div>
-      </div>
-      <div class="project-divider"></div>
-
-      <div class="project-divider"></div>
-
-      <div class="project-section" id="tuksums">
-        <p class="project-label">Tukšums</p>
-        <p class="project-desc">A 3D-printed text work. The Latvian word “tukšums” (emptiness) presses out from beneath a cloth, but when the cloth is turned over, there is nothing underneath. It is both the word and the emptiness.</p>
-        <img class="new-project-image" src="images/tuksums.jpg" alt="Tukšums — 3D-printed text beneath a cloth">
-        <div class="model-viewer-wrap">
-          <model-viewer src="images/tuksums.glb" alt="Interactive 3D model of Tukšums" camera-controls auto-rotate shadow-intensity="1" exposure="1" interaction-prompt="auto"></model-viewer>
         </div>
       </div>
       <div class="project-divider"></div>
@@ -977,12 +977,13 @@ var soundOn = false;
     spread.classList.add('turning');
     window.setTimeout(function() {
       zineSpreadIndex = next;
-      var leftNum = zineSpreadIndex * 2 + 1;
-      var rightNum = leftNum + 1;
+      // The final page and cover form one continuous looped spread.
+      var leftNum = zineSpreadIndex === 0 ? 16 : zineSpreadIndex * 2;
+      var rightNum = zineSpreadIndex === 0 ? 1 : zineSpreadIndex * 2 + 1;
       var left = document.getElementById('zine-left');
       var right = document.getElementById('zine-right');
-      left.src = 'images/ziepjutrauks-' + String(leftNum).padStart(2, '0') + '.jpg';
-      right.src = 'images/ziepjutrauks-' + String(rightNum).padStart(2, '0') + '.jpg';
+      left.src = 'images/ziepjutrauks-' + String(leftNum) + '.jpg';
+      right.src = 'images/ziepjutrauks-' + String(rightNum) + '.jpg';
       left.alt = 'Ziepjutrauks zine page ' + leftNum;
       right.alt = 'Ziepjutrauks zine page ' + rightNum;
       document.getElementById('zine-count').textContent = leftNum + '–' + rightNum + ' / 16';
